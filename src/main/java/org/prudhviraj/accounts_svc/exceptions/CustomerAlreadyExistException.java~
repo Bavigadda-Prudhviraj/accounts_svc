@@ -1,0 +1,4 @@
+package org.prudhviraj.accounts_svc.exceptions;
+
+public class CustomerAlreadyExistException {
+}

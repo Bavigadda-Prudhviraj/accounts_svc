@@ -1,0 +1,4 @@
+package org.prudhviraj.accounts_svc.mapper;
+
+public class CustomerMapper {
+}
