@@ -57,18 +57,6 @@ The **Accounts Service** is a microservice responsible for managing customer acc
 Once the service is running, you can access the API documentation at:  
 👉 [Swagger UI](http://localhost:8080/swagger-ui.html)
 
-## Git Commit Message
-```plaintext
-feat(accounts-svc): Implement Accounts Microservice
-
-- Developed Accounts microservice with CRUD functionality
-- Added DTOs with validation and OpenAPI annotations
-- Implemented Global Exception Handling
-- Integrated JPA repository for database operations
-- Configured audit logging with AuditorAware
-- Added constants for account types and status messages
-- Implemented API documentation using Swagger
-```
 
 ## Contributing
 Feel free to raise issues or submit pull requests to improve the service.  
