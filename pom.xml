@@ -13,6 +13,7 @@
     <groupId>org.prudhviraj</groupId>
     <artifactId>accounts_svc</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
     <name>accounts_svc</name>
     <description>Spring Boot service for account management</description>
 
@@ -118,6 +119,18 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+
+                <plugin>
+                    <groupId>com.google.cloud.tools</groupId>
+                    <artifactId>jib-maven-plugin</artifactId>
+                    <version>3.4.5</version>
+                    <configuration>
+                        <to>
+                            <image>prudhvirajd852/${project.artifactId}:v1 </image>
+                        </to>
+                    </configuration>
+                </plugin>
+
         </plugins>
     </build>
 
