@@ -2,12 +2,18 @@ server:
   port: 8080
 
 spring:
+  config:
+    import: "configserver:http://localhost:8071/"
+
   application:
     name: accounts_svc
 
+  profiles:
+    active: "qa"
+
   datasource:
     url: jdbc:mysql://localhost:3306/accounts
-    #url: jdbc:mysql://host.docker.internal:3306/accounts
+    # url: jdbc:mysql://host.docker.internal:3306/accounts
     username: ${MYSQL_USER:root}  # Use the environment variable for root
     password: ${MYSQL_PASSWORD:Prudhviraj@852}  # Use the environment variable for Prudhviraj@852
     driver-class-name: com.mysql.cj.jdbc.Driver  # Explicitly specify driver
@@ -20,17 +26,6 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect  # MySQL dialect
         format_sql: true  # Pretty print SQL
     show-sql: true  # Enable SQL query logging
-
-  config:
-   import:
-     - "application_dev.yml"
-     - "application_qa.yml"
-     - "application_stage.yml"
-     - "application_prod.yml"
-
-  profiles:
-    active:
-      - "dev"
 
   flyway:
     enabled: false
@@ -46,18 +41,12 @@ spring:
 logging:
   level:
     root: INFO  # Global logging level (DEBUG, INFO, WARN, ERROR)
-    org.springframework: INFO  # Set Spring framework logging
-    org.hibernate: DEBUG  # Replace with your package for detailed debugging
-    org.hibernate.SQL: DEBUG  # Logs SQL queries
-    org.hibernate.type.descriptor.sql: TRACE  # Logs parameter values in queries
 
-build:
-  version: "5.0"  # Default version identifier
-
-accounts:
-  message: "Welcome to Save Money Bank - Default environment APIs for accounts microservice"
-  contactDetails:
-    name: "Bavigadda Prudhviraj"
-    email: "prudhviraj.default@example.com"  # Default email
-  onCallSupport:
-    - +91 9998887777  # Default support number for general use
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

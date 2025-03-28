@@ -203,7 +203,7 @@ public class AccountsController {
                     )
             )
     })
-
+    @GetMapping(path = "/java-info")
     public ResponseEntity<String> getJavaVersion() {
         return ResponseEntity
                 .status(HttpStatus.OK)
