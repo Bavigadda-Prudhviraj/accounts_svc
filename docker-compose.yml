@@ -1,0 +1,40 @@
+services:
+    accounts-svc:
+      image: "prudhvirajd852/accounts_svc:v1"
+      container_name: "accounts-svc"
+      ports:
+        - "8080:8080"
+      deploy:
+        resources:
+          limits:
+            memory: "700m"
+      networks:
+        - microservices_network
+
+    cards-svc:
+      image: "prudhvirajd852/cards_svc:v1"
+      container_name: "cards-svc"
+      ports:
+        - "9000:9000"
+      deploy:
+        resources:
+          limits:
+            memory: "700m"
+      networks:
+        - microservices_network
+
+    loans-svc:
+      image: "prudhvirajd852/loans_svc:v1"
+      container_name: "loans-svc"
+      ports:
+        - "8090:8090"
+      deploy:
+        resources:
+          limits:
+            memory: "700m"
+      networks:
+        - microservices_network
+
+networks:
+  microservices_network:
+    driver: "bridge"

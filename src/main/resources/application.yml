@@ -6,10 +6,11 @@ spring:
     name: accounts_svc
 
   datasource:
-    url: jdbc:mysql://host.docker.internal:3306/accounts
+    url: jdbc:mysql://localhost:3306/accounts
+    #url: jdbc:mysql://host.docker.internal:3306/accounts
     username: ${MYSQL_USER:root}  # Use the environment variable for root
     password: ${MYSQL_PASSWORD:Prudhviraj@852}  # Use the environment variable for Prudhviraj@852
-    driver-class-name: com.mysql.cj.jdbc.Driver # Explicitly specify driver
+    driver-class-name: com.mysql.cj.jdbc.Driver  # Explicitly specify driver
 
   jpa:
     hibernate:
@@ -19,6 +20,17 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect  # MySQL dialect
         format_sql: true  # Pretty print SQL
     show-sql: true  # Enable SQL query logging
+
+  config:
+   import:
+     - "application_dev.yml"
+     - "application_qa.yml"
+     - "application_stage.yml"
+     - "application_prod.yml"
+
+  profiles:
+    active:
+      - "dev"
 
   flyway:
     enabled: false
@@ -39,3 +51,13 @@ logging:
     org.hibernate.SQL: DEBUG  # Logs SQL queries
     org.hibernate.type.descriptor.sql: TRACE  # Logs parameter values in queries
 
+build:
+  version: "5.0"  # Default version identifier
+
+accounts:
+  message: "Welcome to Save Money Bank - Default environment APIs for accounts microservice"
+  contactDetails:
+    name: "Bavigadda Prudhviraj"
+    email: "prudhviraj.default@example.com"  # Default email
+  onCallSupport:
+    - +91 9998887777  # Default support number for general use
