@@ -3,7 +3,7 @@ server:
 
 spring:
   config:
-    import: "configserver:http://localhost:8071/"
+    import: "optional:configserver:http://localhost:8071/"
 
   application:
     name: accounts_svc
@@ -18,7 +18,7 @@ spring:
 
   datasource:
     url: jdbc:mysql://localhost:3306/accounts
-    # url: jdbc:mysql://host.docker.internal:3306/accounts
+    #url: jdbc:mysql://host.docker.internal:3306/accounts
     username: ${MYSQL_USER:root}  # Use the environment variable for root
     password: ${MYSQL_PASSWORD:Prudhviraj@852}  # Use the environment variable for Prudhviraj@852
     driver-class-name: com.mysql.cj.jdbc.Driver  # Explicitly specify driver
