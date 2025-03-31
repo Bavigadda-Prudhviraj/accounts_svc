@@ -2,34 +2,29 @@ server:
   port: 8080
 
 spring:
+  application:
+    name: accounts
+
   config:
     import: "optional:configserver:http://localhost:8071/"
 
-  application:
-    name: accounts_svc
-
   profiles:
     active: "dev"
-  rabbitmq:
-    host: "localhost"
-    port: 5672
-    username: "guest"
-    password: "guest"
 
   datasource:
     url: jdbc:mysql://localhost:3306/accounts
-    #url: jdbc:mysql://host.docker.internal:3306/accounts
-    username: root  # Use the environment variable for root
-    password: Prudhviraj@852  # Use the environment variable for Prudhviraj@852
-    driver-class-name: com.mysql.cj.jdbc.Driver  # Explicitly specify driver
+    # url: jdbc:mysql://host.docker.internal:3306/accounts
+    username: root
+    password: Prudhviraj@852
+    driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
     hibernate:
       ddl-auto: update  # Ensure schema is managed by Flyway
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect  # MySQL dialect
-        format_sql: true  # Pretty print SQL
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
     show-sql: true  # Enable SQL query logging
 
   flyway:
@@ -37,12 +32,27 @@ spring:
     baseline-on-migrate: true
     locations: classpath:db/migration  # Ensure migration scripts are inside `resources/db/migration`
 
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
   main:
     banner-mode: log  # Log startup banner
 
   banner:
     location: classpath:banner.txt  # Path to custom banner file
 
+eureka:
+  instance:
+    preferIpAddress: true
+
+  client:
+    fetchRegistry: true
+    registerWithEureka: true
+    serviceUrl:
+      defaultZone: http://localhost:8070/eureka/
 
 management:
   endpoints:
@@ -57,21 +67,13 @@ management:
   info:
     env:
       enabled: true
+
 endpoints:
   shutdown:
     enabled: true
 
-eureka:
-  instance:
-    preferIpAddress: true
-  client:
-    fetchRegistry: true
-    registerWithEureka: true
-    serviceUrl:
-      defaultZone: http://localhost:8070/eureka/
 info:
   app:
-    name: accounts_svc
+    name: accounts
     description: "Accounts Service"
     version: "1.0.0"
-

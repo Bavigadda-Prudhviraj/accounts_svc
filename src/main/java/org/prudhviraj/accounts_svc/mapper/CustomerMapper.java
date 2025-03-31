@@ -1,5 +1,6 @@
 package org.prudhviraj.accounts_svc.mapper;
 
+import org.prudhviraj.accounts_svc.dto.CustomerDetailsDto;
 import org.prudhviraj.accounts_svc.dto.CustomerDto;
 import org.prudhviraj.accounts_svc.entity.Customer;
 
@@ -16,5 +17,13 @@ public class CustomerMapper {
         customer.setEmail(customerDto.getEmail());
         customer.setMobileNumber(customerDto.getMobileNumber());
         return customer;
+    }
+
+    public static CustomerDetailsDto mapToCustomerDetailsDto(Customer customer, CustomerDetailsDto customerDetailsDto){
+        customerDetailsDto.setName(customer.getName());
+        customerDetailsDto.setEmail(customer.getEmail());
+        customerDetailsDto.setMobileNumber(customer.getMobileNumber());
+        return customerDetailsDto;
+
     }
 }
