@@ -17,12 +17,19 @@ spring:
     password: "guest"
 
   datasource:
-    url: jdbc:mysql://localhost:3307/accounts
-    #url: jdbc:mysql://host.docker.internal:3307/accounts
-    username: root
-    password: root
+    url: jdbc:mysql://localhost:3306/accounts
+    #url: jdbc:mysql://host.docker.internal:3306/accounts
+    username: root  # Use the environment variable for root
+    password: Prudhviraj@852  # Use the environment variable for Prudhviraj@852
+    driver-class-name: com.mysql.cj.jdbc.Driver  # Explicitly specify driver
 
   jpa:
+    hibernate:
+      ddl-auto: update  # Ensure schema is managed by Flyway
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect  # MySQL dialect
+        format_sql: true  # Pretty print SQL
     show-sql: true  # Enable SQL query logging
 
   flyway:
@@ -36,9 +43,6 @@ spring:
   banner:
     location: classpath:banner.txt  # Path to custom banner file
 
-logging:
-  level:
-    root: INFO  # Global logging level (DEBUG, INFO, WARN, ERROR)
 
 management:
   endpoints:
@@ -48,3 +52,26 @@ management:
   endpoint:
     health:
       show-details: always
+    shutdown:
+      access: unrestricted
+  info:
+    env:
+      enabled: true
+endpoints:
+  shutdown:
+    enabled: true
+
+eureka:
+  instance:
+    preferIpAddress: true
+  client:
+    fetchRegistry: true
+    registerWithEureka: true
+    serviceUrl:
+      defaultZone: http://localhost:8070/eureka/
+info:
+  app:
+    name: accounts_svc
+    description: "Accounts Service"
+    version: "1.0.0"
+
