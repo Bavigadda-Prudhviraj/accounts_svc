@@ -12,19 +12,20 @@ spring:
     active: "dev"
 
   datasource:
-    url: jdbc:mysql://localhost:3306/accounts
-    # url: jdbc:mysql://host.docker.internal:3306/accounts
+    #url: jdbc:mysql://localhost:3306/accounts
+    #url: jdbc:mysql://host.docker.internal:3307/accounts
+    url: jdbc:mysql://localhost:3307/accounts
     username: root
-    password: Prudhviraj@852
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    password: root
+    #driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
-    hibernate:
-      ddl-auto: update  # Ensure schema is managed by Flyway
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect
-        format_sql: true
+#    hibernate:
+#      ddl-auto: update  # Ensure schema is managed by Flyway
+#    properties:
+#      hibernate:
+#        dialect: org.hibernate.dialect.MySQLDialect
+#        format_sql: true
     show-sql: true  # Enable SQL query logging
 
   flyway:
@@ -46,7 +47,9 @@ spring:
 
 eureka:
   instance:
+    instance-id: ${HOSTNAME}:${spring.application.name}:${server.port}  # Unique instance ID
     preferIpAddress: true
+    appname: accounts  # Ensures Eureka registers it correctly
 
   client:
     fetchRegistry: true
@@ -64,6 +67,11 @@ management:
       show-details: always
     shutdown:
       access: unrestricted
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
   info:
     env:
       enabled: true
