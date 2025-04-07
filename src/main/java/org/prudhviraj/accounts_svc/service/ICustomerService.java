@@ -9,5 +9,5 @@ public interface ICustomerService {
      * @param mobileNumber - Mobile Number of the Customer
      * @return CustomerDetailsDto
      */
-    CustomerDetailsDto fetchCustomerDetails(String mobileNumber);
+    CustomerDetailsDto fetchCustomerDetails(String mobileNumber, String correlationId);
 }

@@ -47,9 +47,10 @@ spring:
 
 eureka:
   instance:
-    instance-id: ${HOSTNAME}:${spring.application.name}:${server.port}  # Unique instance ID
+    instance-id: ${spring.application.name}:${server.port}  # Unique instance ID
     preferIpAddress: true
-    appname: accounts  # Ensures Eureka registers it correctly
+    hostname: accounts
+    #appname: accounts  # Ensures Eureka registers it correctly
 
   client:
     fetchRegistry: true
@@ -65,8 +66,11 @@ management:
   endpoint:
     health:
       show-details: always
+      probes:
+        enabled: true
     shutdown:
       access: unrestricted
+
   health:
     readiness-state:
       enabled: true
@@ -85,3 +89,9 @@ info:
     name: accounts
     description: "Accounts Service"
     version: "1.0.0"
+
+logging:
+  level:
+    org:
+      prudhviraj:
+        accounts_svc: DEBUG

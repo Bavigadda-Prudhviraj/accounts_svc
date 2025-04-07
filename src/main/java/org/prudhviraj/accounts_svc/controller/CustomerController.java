@@ -8,7 +8,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
-
 import org.prudhviraj.accounts_svc.dto.CustomerDetailsDto;
 import org.prudhviraj.accounts_svc.dto.ErrorResponseDto;
 import org.prudhviraj.accounts_svc.service.ICustomerService;
@@ -16,10 +15,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 
 @Tag(
         name = "REST Api fot Customer Management in Save Money Bank.",
@@ -30,6 +29,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class CustomerController {
 
     private final ICustomerService iCustomerService;
+
+    private static final Logger logger = LoggerFactory.getLogger(CustomerController.class);
 
     public CustomerController(ICustomerService  iCustomerService){
         this.iCustomerService = iCustomerService;
@@ -58,12 +59,20 @@ public class CustomerController {
     }
     )
     @GetMapping(path = "/fetchCustomerDetails")
-    public ResponseEntity<CustomerDetailsDto> fetchCustomerDetails(@Valid @RequestParam
-                                                                   @Pattern(regexp = "^[6-9]\\d{9}$",
-                                                                           message = "Invalid mobile number. It should be 10 digits and start with 6, 7, 8, or 9.")
-                                                                   String mobileNumber)  {
-       CustomerDetailsDto customerDetailsDto = iCustomerService.fetchCustomerDetails(mobileNumber);
-       return ResponseEntity.status(HttpStatus.OK).body(customerDetailsDto);
+    public ResponseEntity<CustomerDetailsDto> fetchCustomerDetails(
+            @RequestHeader("saveMoneyBank-correlation-id") String correlationId,
+            @Valid @RequestParam
+            @Pattern(regexp = "^[6-9]\\d{9}$",
+                    message = "Invalid mobile number. It should be 10 digits and start with 6, 7, 8, or 9.")
+            String mobileNumber) {
+        logger.debug("saveMoneyBank-correlation-id found: {} ", correlationId);
+        logger.info("Received request to fetch customer details. MobileNumber: {}, CorrelationId: {}", mobileNumber, correlationId);
+
+        CustomerDetailsDto customerDetailsDto = iCustomerService.fetchCustomerDetails(mobileNumber, correlationId);
+
+        logger.info("Successfully fetched customer details for MobileNumber: {}", mobileNumber);
+
+        return ResponseEntity.status(HttpStatus.OK).body(customerDetailsDto);
     }
 }
 
