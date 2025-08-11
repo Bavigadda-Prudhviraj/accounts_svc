@@ -72,12 +72,16 @@ public class CustomerServiceImpl implements ICustomerService {
 
         logger.debug("Calling Loans service for MobileNumber: {}", mobileNumber);
         ResponseEntity<LoansDto> loanDetails = loansFeignClient.fetchLoanDetails(correlationId, mobileNumber);
-        customerDetailsDto.setLoansDto(loanDetails.getBody());
+        if (loanDetails != null) {
+            customerDetailsDto.setLoansDto(loanDetails.getBody());
+        }
         logger.info("Loan details fetched successfully");
 
         logger.debug("Calling Cards service for MobileNumber: {}", mobileNumber);
         ResponseEntity<CardsDto> cardDetails = cardsFeignClient.fetchCardDetails(correlationId, mobileNumber);
-        customerDetailsDto.setCardsDto(cardDetails.getBody());
+        if (cardDetails != null) {
+            customerDetailsDto.setCardsDto(cardDetails.getBody());
+        }
         logger.info("Card details fetched successfully");
 
         logger.info("Successfully assembled CustomerDetailsDto for MobileNumber: {}", mobileNumber);
