@@ -1,5 +1,6 @@
 package org.prudhviraj.accounts_svc.controller;
 
+import io.github.resilience4j.retry.annotation.Retry;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -11,6 +12,8 @@ import jakarta.validation.constraints.Pattern;
 import org.prudhviraj.accounts_svc.constants.AccountsConstants;
 import org.prudhviraj.accounts_svc.dto.*;
 import org.prudhviraj.accounts_svc.service.IAccountsService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
@@ -42,6 +45,8 @@ public class AccountsController {
 
     @Autowired
     private  AccountsContactInfoDto accountsContactInfoDto;
+
+    private static final Logger log = LoggerFactory.getLogger(AccountsController.class);
 
     @PostMapping(path = "/create")
     @Operation(
@@ -179,11 +184,30 @@ public class AccountsController {
                     )
             )
     })
+    @Retry(name = "getBuildVersion", fallbackMethod = "getBuildVersionFallback")
     @GetMapping(path = "/build-info")
     public ResponseEntity<String> getBuildVersion() {
+        log.info("getBuildVersion() method is invoked");
+
+        // Throwing an exception here will trigger Resilience4j's retry mechanism.
+        // If the thrown exception type is listed in 'ignoreExceptions' in application.yml,
+        // retries will be skipped and the fallback method will be called immediately.
+        // Example for testing ignoreExceptions:
+        // throw new NullPointerException("Testing ignoreExceptions");
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(buildVersion);
+    }
+
+    // Fallback method for getBuildVersion
+    // the method signature should be same as the original method signature
+    // we have to add one extra parameter in the method signature Throwable
+    public ResponseEntity<String> getBuildVersionFallback(Throwable throwable) {
+        log.info("getBuildVersionFallback() method is invoked");
+        log.error("Fallback called due to: {}", throwable.getClass().getName(), throwable);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body("dummy build version");
     }
 
     @Operation(

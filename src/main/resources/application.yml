@@ -118,3 +118,34 @@ resilience4j.circuitbreaker:
       waitDurationInOpenState: 10s
       # The time the circuit breaker will wait in OPEN state before switching to HALF-OPEN.
       # Example: Wait 10 seconds before trying a test call to see if the service is back.
+# Resilience4j retry configuration for handling retry policies
+resilience4j.retry:
+  # Define specific retry instances for fine-grained control
+  instances:
+    # Retry instance named 'getBuildVersion', matching the @Retry(name = "getBuildVersion") annotation
+    getBuildVersion:
+      # Maximum number of retry attempts (including the initial call, so 3 attempts = 1 initial + 2 retries)
+      maxAttempts: 3
+      # Time to wait between retry attempts (specified in milliseconds for precision)
+      waitDuration: 100ms
+      # Enable exponential backoff to increase wait time between retries exponentially
+      enableExponentialBackoff: true
+      # Multiplier for exponential backoff (e.g., wait times become 100ms, 200ms, 400ms)
+      exponentialBackoffMultiplier: 2
+      # List of exceptions to ignore; these exceptions will bypass retries and propagate immediately
+      ignoreExceptions:
+        - java.lang.NullPointerException
+  # Default retry configuration applied to any retry instance that doesn't have a specific configuration
+  config:
+    default:
+      # Default maximum retry attempts for unspecified retry instances
+      maxAttempts: 3
+      # Default wait time between retries (in milliseconds)
+      waitDuration: 100ms
+      # Enable exponential backoff for default retry behavior
+      enableExponentialBackoff: true
+      # Default multiplier for exponential backoff
+      exponentialBackoffMultiplier: 2
+      # Default exceptions to ignore for unspecified retry instances
+      ignoreExceptions:
+        - java.lang.NullPointerException
