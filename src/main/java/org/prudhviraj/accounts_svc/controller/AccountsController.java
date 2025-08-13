@@ -1,5 +1,6 @@
 package org.prudhviraj.accounts_svc.controller;
 
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
 import io.github.resilience4j.retry.annotation.Retry;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -227,11 +228,19 @@ public class AccountsController {
                     )
             )
     })
+    @RateLimiter(name = "getJavaVersion",fallbackMethod = "getJavaVersionFallback")
     @GetMapping(path = "/java-info")
     public ResponseEntity<String> getJavaVersion() {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(environment.getProperty("JAVA_HOME"));
+    }
+    public ResponseEntity<String> getJavaVersionFallback(Throwable throwable) {
+        log.info("getJavaVersionFallback() method is invoked");
+        log.error("Fallback called due to: {}", throwable.getClass().getName(), throwable);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body("dummy java version");
     }
     @Operation(
             summary = "Get the maven version of the application",
