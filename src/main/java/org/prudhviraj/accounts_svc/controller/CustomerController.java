@@ -65,13 +65,14 @@ public class CustomerController {
             @Pattern(regexp = "^[6-9]\\d{9}$",
                     message = "Invalid mobile number. It should be 10 digits and start with 6, 7, 8, or 9.")
             String mobileNumber) {
+        logger.debug("fetchCustomerDetails started from accounts_svc");
         logger.debug("saveMoneyBank-correlation-id found: {} ", correlationId);
         logger.info("Received request to fetch customer details. MobileNumber: {}, CorrelationId: {}", mobileNumber, correlationId);
 
         CustomerDetailsDto customerDetailsDto = iCustomerService.fetchCustomerDetails(mobileNumber, correlationId);
 
         logger.info("Successfully fetched customer details for MobileNumber: {}", mobileNumber);
-
+        logger.debug("fetchCustomerDetails completed from accounts_svc");
         return ResponseEntity.status(HttpStatus.OK).body(customerDetailsDto);
     }
 }
