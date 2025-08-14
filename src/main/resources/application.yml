@@ -82,7 +82,9 @@ management:
   info:
     env:
       enabled: true
-
+  metrics:
+    tags:
+      application: ${spring.application.name}
 endpoints:
   shutdown:
     enabled: true
@@ -98,6 +100,9 @@ logging:
     org:
       prudhviraj:
         accounts_svc: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
+    
 resilience4j.circuitbreaker:
   config:
     default: # Name of the configuration preset (can be reused by multiple circuit breakers)
