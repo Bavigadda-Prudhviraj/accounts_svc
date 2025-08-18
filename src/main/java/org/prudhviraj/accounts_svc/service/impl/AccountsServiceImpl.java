@@ -51,7 +51,7 @@ public class AccountsServiceImpl implements IAccountsService {
     }
     private void sendCommunication(Accounts account, Customer customer) {
         var accountsMsgDto = new AccountsMsgDto(account.getAccountNumber(), customer.getName(),
-                customer.getEmail(), customer.getMobileNumber());
+                customer.getEmail(),"+91" + customer.getMobileNumber());
         log.info("Sending Communication request for the details: {}", accountsMsgDto);
         var result = streamBridge.send("sendCommunication-out-0", accountsMsgDto);
         log.info("Is the Communication request successfully triggered ? : {}", result);
