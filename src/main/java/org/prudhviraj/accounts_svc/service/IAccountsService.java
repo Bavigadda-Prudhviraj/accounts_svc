@@ -16,4 +16,5 @@ public interface IAccountsService {
     CustomerAccountsDto fetchAccount(String mobileNumber);
     boolean updateAccount(CustomerAccountsDto customerAccountsDto);
     boolean deleteAccount(String mobileNumber);
+    boolean updateCommunicationStatus(Long accountNumber);
 }

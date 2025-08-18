@@ -31,13 +31,13 @@ public class CustomerDto {
     private String email;
 
     @Schema(
-            description = "10-digit mobile number of the customer, starting with 6, 7, 8, or 9",
-            example = "6302610681"
+            description = "Mobile number of the customer, optionally starting with +91 followed by a 10-digit number starting with 6, 7, 8, or 9",
+            example = "+919666789683"
     )
     @NotBlank(message = "Mobile number is required")
     @Pattern(
-            regexp = "^[6-9]\\d{9}$",
-            message = "Invalid mobile number. It should be 10 digits and start with 6, 7, 8, or 9."
+            regexp = "^(\\+91)?[6-9]\\d{9}$",
+            message = "Invalid mobile number. It should be 10 digits starting with 6, 7, 8, or 9, optionally prefixed with +91."
     )
     private String mobileNumber;
 }

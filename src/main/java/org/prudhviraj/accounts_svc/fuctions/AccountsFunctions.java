@@ -1,0 +1,23 @@
+package org.prudhviraj.accounts_svc.fuctions;
+
+import org.prudhviraj.accounts_svc.service.IAccountsService;
+import org.prudhviraj.accounts_svc.service.impl.AccountsServiceImpl;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.function.Consumer;
+
+@Configuration
+public class AccountsFunctions {
+    private static final Logger log = LoggerFactory.getLogger(AccountsServiceImpl.class);
+
+    @Bean
+    public Consumer<Long> updateCommunication(IAccountsService accountsService) {
+        return  accountNumber -> {
+            log.info("Updating communication status for account number: {}", accountNumber);
+            accountsService.updateCommunicationStatus(accountNumber);
+        };
+    }
+}
