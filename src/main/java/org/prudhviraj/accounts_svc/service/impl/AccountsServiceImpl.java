@@ -3,6 +3,7 @@ package org.prudhviraj.accounts_svc.service.impl;
 import lombok.AllArgsConstructor;
 import org.prudhviraj.accounts_svc.constants.AccountsConstants;
 import org.prudhviraj.accounts_svc.dto.AccountsDto;
+import org.prudhviraj.accounts_svc.dto.AccountsMsgDto;
 import org.prudhviraj.accounts_svc.dto.CustomerAccountsDto;
 import org.prudhviraj.accounts_svc.dto.CustomerDto;
 import org.prudhviraj.accounts_svc.entity.Accounts;
@@ -15,7 +16,11 @@ import org.prudhviraj.accounts_svc.mapper.CustomerMapper;
 import org.prudhviraj.accounts_svc.repository.AccountsRepository;
 import org.prudhviraj.accounts_svc.repository.CustomerRepository;
 import org.prudhviraj.accounts_svc.service.IAccountsService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
+import org.springframework.web.servlet.function.ServerResponse;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -24,12 +29,14 @@ import java.util.Random;
 @Service
 @AllArgsConstructor
 public class AccountsServiceImpl implements IAccountsService {
+    private static final Logger log = LoggerFactory.getLogger(AccountsServiceImpl.class);
     /**
     Spring 4.3+ Improvement,If a class has only one constructor, Spring automatically injects dependencies,
     so there's no need to explicitly use @Autowired.
      */
     private AccountsRepository accountsRepository;
     private CustomerRepository customerRepository;
+    private final StreamBridge streamBridge;
 
     @Override
     public void createAccount(CustomerDto customerDto) {
@@ -39,9 +46,32 @@ public class AccountsServiceImpl implements IAccountsService {
             throw new CustomerAlreadyExistsException("Customer already exists");
         }
         Customer savedCustomer = customerRepository.save(customer);
-        accountsRepository.save(createNewAccount(savedCustomer));
-
+        Accounts savedAccount  = accountsRepository.save(createNewAccount(savedCustomer));
+        sendCommunication(savedAccount, savedCustomer);
     }
+    private void sendCommunication(Accounts account, Customer customer) {
+        var accountsMsgDto = new AccountsMsgDto(account.getAccountNumber(), customer.getName(),
+                customer.getEmail(),"+91" + customer.getMobileNumber());
+        log.info("Sending Communication request for the details: {}", accountsMsgDto);
+        var result = streamBridge.send("sendCommunication-out-0", accountsMsgDto);
+        log.info("Is the Communication request successfully triggered ? : {}", result);
+    }
+
+    @Override
+    public boolean updateCommunicationStatus(Long accountNumber) {
+        boolean isUpdated = false;
+        if(accountNumber !=null ){
+            Accounts accounts = accountsRepository.findById(accountNumber).orElseThrow(
+                    () -> new ResourceNotFoundException("Account", "AccountNumber", accountNumber.toString())
+            );
+            accounts.setCommunicationSw(true);
+            accountsRepository.save(accounts);
+            isUpdated = true;
+        }
+        return  isUpdated;
+    }
+
+
 
     private Accounts createNewAccount(Customer customer) {
         Accounts newAccount = new Accounts();
@@ -112,6 +142,9 @@ public class AccountsServiceImpl implements IAccountsService {
 
         return true;
     }
+
+
+
 
 
 }
