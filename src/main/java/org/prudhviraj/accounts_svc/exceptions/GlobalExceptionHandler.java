@@ -84,7 +84,6 @@ public class GlobalExceptionHandler  extends ResponseEntityExceptionHandler {
                 exception.getMessage(),
                 LocalDateTime.now()
         );
-
         return new ResponseEntity<>(errorResponseDto, HttpStatus.NOT_FOUND);
     }
 
