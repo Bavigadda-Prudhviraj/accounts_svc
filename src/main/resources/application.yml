@@ -19,6 +19,9 @@ spring:
     password: root
     #driver-class-name: com.mysql.cj.jdbc.Driver
 
+  mvc:
+    servlet:
+      load-on-startup: 1  # Prepare the web layer at startup, not on the first request
   jpa:
 #    hibernate:
 #      ddl-auto: update  # Ensure schema is managed by Flyway
@@ -46,6 +49,9 @@ spring:
   banner:
     location: classpath:banner.txt  # Path to custom banner file
   cloud:
+    loadbalancer:
+      eager-load:
+        clients: cards, loans  # Prepare these calls at startup, or the first one can time out
     openfeign:
       circuitbreaker:
         enabled : true
@@ -171,3 +177,6 @@ resilience4j.ratelimiter:
       timeoutDuration: 1s          # Wait at most 1 second for a permit
       limitRefreshPeriod: 5s       # Reset limit every 5 seconds
       limitForPeriod: 1            # Only 1 request allowed per period
+
+springdoc:
+  pre-loading-enabled: true  # Build the API docs at startup, not on the first visit
